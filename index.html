@@ -2035,7 +2035,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #cem-ref-mock .cem-map-footer { border-top: 1px solid #344d77; padding-top: 9px; }
   #cem-ref-mock .cem-map-footer > button { width: 100%; min-height: 44px; margin-bottom: 8px; border: 1px solid #344d77; border-radius: 8px; color: #e7efff; background: #162440; }
   #cem-ref-mock .cem-map-credit { color: #aac0df; font-size: 11px; }
-  #cem-ref-mock .cem-map-card [data-map-distance] { margin-top: 3px; }
   #cem-ref-mock .cem-network-section { display: grid; gap: 8px; }
   #cem-ref-mock .cem-network-services { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
   #cem-ref-mock .cem-route-link { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
@@ -2467,7 +2466,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <h2>As minhas casas</h2>
         <article class="cem-card cem-house-card" data-home-card="viana">
           <img data-photo="viana" alt="Casa em Movimento da referência">
-          <div><h2>Casa de Viana do Castelo</h2><p>Viana do Castelo</p><p class="cem-status" data-network-distance="viana"></p></div>
+          <div><h2>Casa de Viana do Castelo</h2><p>Viana do Castelo</p></div>
           <button type="button" class="cem-choice cursor-interaction" data-favorite-home="viana" aria-label="Favorita: Casa de Viana do Castelo" aria-pressed="true">♥</button>
           <div class="cem-horizontal">
             <button type="button" class="cem-button cursor-interaction" data-select-home="viana">Abrir Painel</button>
@@ -2476,7 +2475,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </article>
         <article class="cem-card cem-house-card" data-home-card="sul">
           <img data-photo="sul" alt="Casa do Sul da referência de 2023">
-          <div><h2>Casa do Sul</h2><p>Alentejo</p><p class="cem-status" data-network-distance="sul"></p></div>
+          <div><h2>Casa do Sul</h2><p>Alentejo</p></div>
           <button type="button" class="cem-choice cursor-interaction" data-favorite-home="sul" aria-label="Favorita: Casa do Sul" aria-pressed="false">♡</button>
           <div class="cem-horizontal">
             <button type="button" class="cem-button cursor-interaction" data-select-home="sul">Abrir Painel</button>
@@ -2487,12 +2486,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="cem-network-section" data-location-group="showroom">
           <h2>Showrooms da rede CeM</h2>
           <article class="cem-card cem-house-card" data-home-card="porto">
-            <div><h2>Showroom Porto</h2><p>Carregamento elétrico · Visita rápida</p><p class="cem-status" data-network-distance="porto"></p></div>
+            <div><h2>Showroom Porto</h2><p>Carregamento elétrico · Visita rápida</p></div>
             <button type="button" class="cem-choice cursor-interaction" data-favorite-home="porto" aria-label="Favorita: Showroom Porto" aria-pressed="false">♡</button>
             <div class="cem-horizontal"><button type="button" class="cem-button cem-secondary cursor-interaction" data-home-detail="porto">Ver ficha</button></div>
           </article>
           <article class="cem-card cem-house-card" data-home-card="coimbra">
-            <div><h2>Showroom Coimbra</h2><p>Carregamento elétrico · Visita rápida</p><p class="cem-status" data-network-distance="coimbra"></p></div>
+            <div><h2>Showroom Coimbra</h2><p>Carregamento elétrico · Visita rápida</p></div>
             <button type="button" class="cem-choice cursor-interaction" data-favorite-home="coimbra" aria-label="Favorita: Showroom Coimbra" aria-pressed="false">♡</button>
             <div class="cem-horizontal"><button type="button" class="cem-button cem-secondary cursor-interaction" data-home-detail="coimbra">Ver ficha</button></div>
           </article>
@@ -2515,7 +2514,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
           <div class="cem-map-footer">
             <button type="button" class="cursor-interaction" data-open="casas">Ver lista de casas</button>
-            <div class="cem-split"><div><h2 data-map-name></h2><p class="cem-status" data-map-city></p><p class="cem-status" data-map-distance></p></div><button type="button" class="cem-button cem-secondary cursor-interaction" data-map-detail>Ver ficha</button></div>
+            <div class="cem-split"><div><h2 data-map-name></h2><p class="cem-status" data-map-city></p></div><button type="button" class="cem-button cem-secondary cursor-interaction" data-map-detail>Ver ficha</button></div>
           </div>
           <p class="cem-map-credit">Limites distritais · DGT / CAOP</p>
         </section>
@@ -2528,7 +2527,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <img class="cem-house-photo" data-detail-photo alt="">
           <h2 data-detail-city></h2>
           <p data-detail-label></p>
-          <p class="cem-status" data-detail-distance></p>
           <div class="cem-horizontal">
             <button type="button" class="cem-button cursor-interaction" data-detail-select>Abrir Painel</button>
             <button type="button" class="cem-button cem-secondary cursor-interaction" data-detail-qr>Gerar chave QR</button>
@@ -3721,7 +3719,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         setText(toggle, favorite ? '♥' : '♡');
         const select = card.querySelector('[data-select-home]');
         if (select) setText(select, key === activeHome ? 'Abrir Painel · Casa atual' : 'Abrir Painel');
-        setText(card.querySelector('[data-network-distance]'), distanceText(key));
       }
       for (const section of all('[data-location-group]')) {
         section.hidden = !section.querySelector('[data-home-card]:not([hidden])');
@@ -3739,20 +3736,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         pin.parentElement.hidden = !visibleHomes.includes(key);
         pin.setAttribute('aria-pressed', String(key === mapHome));
       }
-      setText(one('[data-map-name]'), locations[mapHome].name);
-      setText(one('[data-map-city]'), `${locations[mapHome].city} · ${locations[mapHome].kind}`);
-      setText(one('[data-map-distance]'), distanceText(mapHome));
-    }
-
-    function distanceText(key) {
-      if (key === activeHome) return 'A tua casa atual';
-      const [fromLon, fromLat] = portugalMap.coordinates[activeHome].map(value => value * Math.PI / 180);
-      const [toLon, toLat] = portugalMap.coordinates[key].map(value => value * Math.PI / 180);
-      const halfChord = Math.sin((toLat - fromLat) / 2) ** 2
-        + Math.cos(fromLat) * Math.cos(toLat) * Math.sin((toLon - fromLon) / 2) ** 2;
-      const kilometres = 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(halfChord)));
-      const distance = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 0 }).format(kilometres);
-      return `${distance} km em linha reta desde ${locations[activeHome].name}`;
+      const location = locations[mapHome];
+      setText(one('[data-map-name]'), location.name);
+      setText(one('[data-map-city]'), `${location.city} · ${mapHome === activeHome ? 'Casa atual' : location.kind}`);
     }
 
     function showroomOpen(item) {
@@ -3831,9 +3817,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       setText(one('[data-detail-label]'), showroom
         ? 'Showroom da rede CeM · Localização de demonstração.'
         : 'Casa associada à tua conta de demonstração.');
-      const distance = one('[data-detail-distance]');
-      distance.hidden = showroom;
-      if (!showroom) setText(distance, distanceText(detailHome));
       const photo = one('[data-detail-photo]');
       photo.hidden = showroom;
       if (!showroom) {
